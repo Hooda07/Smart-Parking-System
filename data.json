@@ -1,0 +1,30 @@
+{
+  "vehicles": [],
+  "zones": [
+    {
+      "id": 1,
+      "name": "Main Parking Area",
+      "description": "Main parking area for students and staff"
+    }
+  ],
+  "spaces": [],
+  "sessions": [],
+  "users": [
+    {
+      "id": 1,
+      "username": "Bhavya Hooda",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "password": "Hooda1234",
+      "created": "CampusPark setup",
+      "protected": true
+    }
+  ],
+  "next": {
+    "vehicle": 1,
+    "zone": 2,
+    "space": 1,
+    "session": 1,
+    "user": 2
+  }
+}

@@ -1,0 +1,179 @@
+CAMPUSPARK - EASY C LANGUAGE GUIDE
+===================================
+
+1. WHAT DOES THE PROJECT DO?
+CampusPark helps manage vehicles and parking spaces in a college.
+
+The C code is in one file: campuspark.c. The website screen is in
+www/index.html. The C program opens the website and reads or saves the
+information used by the website.
+
+2. THE SIX PARTS OF THE WEBSITE
+1. Overview: shows a summary of parking.
+2. Vehicles: add, edit and delete vehicle details.
+3. Parking Spaces: manage parking areas and spaces.
+4. Entry and Exit: record vehicle entry and exit.
+5. Analytics: see parking information and reports.
+6. User Management: manage people who can use the system.
+
+3. IMPORTANT VARIABLES
+FILE_SIZE
+The maximum number of characters the program reads from a file.
+
+file
+A FILE variable used when opening a file.
+
+fileName
+The name of the file we want to open.
+
+data
+A character array that holds information read from a file or received
+from the website.
+
+i
+A number used to remember the current place in the data array.
+
+letter
+Stores one character read from the file.
+
+4. ARRAYS
+A character array stores text. For example:
+
+char name[30];
+
+This makes space for a name. In this project, data[] stores text from
+ data.json or information sent by the website.
+
+5. IMPORTANT FUNCTIONS
+readData()
+- Opens a file with fopen().
+- Reads one character at a time with fgetc().
+- Puts the characters into an array.
+- Closes the file with fclose().
+- Returns 1 if it worked and 0 if the file could not be opened.
+
+saveData()
+- Opens a file with fopen().
+- Writes information with fputs().
+- Closes the file with fclose().
+- Returns 1 if it worked and 0 if it did not.
+
+sendMessage() and sendReply()
+These functions send a reply from the C program to the website.
+
+getRequest()
+It receives the information sent by the website.
+
+handleBrowser()
+It checks what the website is asking for. It reads or saves the correct file.
+
+startServer()
+It starts the connection, opens the website and waits for the browser.
+
+main()
+This is where the program starts. It checks whether the CSV file exists.
+If it does not exist, it creates the file and writes the column names.
+Then it starts the website connection.
+
+6. IF AND ELSE
+if checks whether something is true. else runs when the if condition
+is not true. For example, readData() checks whether the file opened.
+
+7. LOOPS
+A while loop repeats instructions while its condition is true.
+readData() uses a while loop to read each character from a file.
+
+8. POINTERS
+A pointer stores the address of another variable.
+
+Example:
+int number = 10;
+int *ptr;
+ptr = &number;
+printf("%d", *ptr);
+
+&number means the address of number. *ptr means the value at that address.
+Some connection functions use pointers to work with information received
+from the browser.
+
+9. FILE HANDLING
+fopen() opens a file.
+fgetc() reads one character.
+fputs() writes text.
+fprintf() writes formatted text.
+fclose() closes a file.
+
+data.json stores the main information, such as vehicles, spaces and users.
+parking_records.csv stores the parking history.
+
+10. HOW THE WEBSITE TALKS TO C
+The website is made with HTML, CSS and JavaScript. The C program runs on
+the same computer. JavaScript sends information to C. C reads or saves
+the files and sends an answer back to the website.
+
+11. HOW TO RUN THE PROJECT
+1. Extract the ZIP file.
+2. Install GCC on Windows. MSYS2 UCRT64 is one way to install it.
+3. Open the project folder.
+4. Double-click build_and_run.bat.
+5. Keep the black window open while using CampusPark.
+6. If the browser does not open by itself, visit:
+   http://127.0.0.1:8765
+
+The batch file compiles only campuspark.c. The Windows library names in
+the command are needed for the website connection.
+
+LOGIN
+Username: Bhavya Hooda
+Password: Hooda1234
+
+12. 15 EASY VIVA QUESTIONS
+Q1. What is your project name?
+A. CampusPark - Parking Management System.
+
+Q2. Which language is used for the main program?
+A. C language.
+
+Q3. What is a variable?
+A. A variable is a named place to store a value.
+
+Q4. What is an array?
+A. An array stores many values of the same type.
+
+Q5. What is a function?
+A. A function is a group of instructions that does one task.
+
+Q6. What does if do?
+A. It checks a condition.
+
+Q7. What does else do?
+A. It runs when the if condition is false.
+
+Q8. What is a loop?
+A. A loop repeats instructions.
+
+Q9. What is a pointer?
+A. A pointer stores the address of another variable.
+
+Q10. What does fopen() do?
+A. It opens a file.
+
+Q11. What does fgetc() do?
+A. It reads one character from a file.
+
+Q12. What does fputs() do?
+A. It writes text into a file.
+
+Q13. What does fclose() do?
+A. It closes a file.
+
+Q14. Why do we use data.json?
+A. It stores the main app information.
+
+Q15. Why do we use parking_records.csv?
+A. It stores the parking entry and exit history.
+
+PRESENTATION TIP
+Start by explaining main(), readData() and saveData(). Then explain that
+the remaining functions connect the website to the C program. You do not
+need to memorise every line; understand what each function does.

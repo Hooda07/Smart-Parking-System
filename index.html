@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampusPark · Smart Parking Management</title>
+<style>
+:root{--blue:#2864e8;--blue2:#174fc9;--ink:#17263d;--muted:#718096;--bg:#f4f6fb;--line:#e8edf4;--green:#15945c;--red:#d94b50;--shadow:0 8px 26px rgba(26,44,75,.045)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 15% 10%,#e4edff,transparent 34%),linear-gradient(135deg,#f7f9fd,#edf2fa)}
+.login-card{width:min(420px,92vw);background:white;border:1px solid var(--line);border-radius:20px;padding:38px;box-shadow:0 24px 70px #203b6418}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:13px;background:var(--blue);color:white;display:grid;place-items:center;font-size:22px;font-weight:800}.muted{color:var(--muted)}.login-card h1{font-size:25px;margin:32px 0 5px}.field{display:flex;flex-direction:column;gap:7px;margin:15px 0}.field label{font-weight:650;color:#34445b}.field input,.field select,.toolbar input,.toolbar select{height:43px;border:1px solid #dce3ed;border-radius:9px;padding:0 12px;background:white;color:var(--ink);outline:none}.field input:focus,.toolbar input:focus,.field select:focus{border-color:#7da4f8;box-shadow:0 0 0 3px #2864e815}
+.primary{background:var(--blue);border:0;color:white;padding:11px 17px;border-radius:9px;font-weight:700;box-shadow:0 3px 8px #2864e825}.primary:hover{background:var(--blue2)}.secondary{background:#eef3ff;color:var(--blue);border:0;padding:10px 14px;border-radius:9px;font-weight:700}.danger{background:#fff0f0;color:var(--red);border:0;padding:8px 11px;border-radius:8px;font-weight:650}.small{padding:7px 10px;font-size:12px}
+.shell{display:flex;min-height:100vh}.sidebar{width:270px;position:fixed;inset:0 auto 0 0;background:#fff;border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;z-index:5}.side-brand{padding:0 10px 36px}.side-brand .brand{font-size:23px}.side-brand small{display:block;margin:6px 0 0 54px;color:#506079;font-weight:600}.nav-label{font-size:10px;letter-spacing:1.1px;color:#9aa6b7;font-weight:800;padding:0 13px 10px}.nav{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:10px;color:#58677c;text-decoration:none;font-weight:650;margin:3px 0;cursor:pointer}.nav:hover{background:#f5f8ff}.nav.active{background:#eaf1ff;color:var(--blue)}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.online{padding:13px;background:#f5f8fb;border-radius:10px;color:#637187;font-size:12px;margin-bottom:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#19a66a;margin-right:8px}.main{margin-left:270px;width:calc(100% - 270px);padding:30px 38px 50px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 20px;margin-bottom:25px}.topbar h1{font-size:26px;letter-spacing:-.5px;margin:0 0 2px}.topbar p{margin:0;color:var(--muted)}.profile{font-weight:700;text-align:right}.profile small{display:block;color:var(--muted);font-weight:500}.page-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 17px}.page-head h2{font-size:18px;margin:0}.page-head p{margin:3px 0;color:var(--muted)}
+.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:22px 24px;min-height:112px}.stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:30px;font-weight:800;margin-top:8px;letter-spacing:-1px}.stat .sub{font-size:11px;color:#97a2b1;margin-top:2px}.panel{padding:22px 24px;margin-bottom:19px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h3{margin:0;font-size:17px}.panel .desc{color:var(--muted);margin:4px 0 0;font-size:12px}.two-col{grid-template-columns:1.2fr .8fr}.activity{width:100%;border-collapse:collapse}.activity th{text-align:left;background:#f8fafc;color:#65748a;font-size:11px;letter-spacing:.3px;padding:13px 12px}.activity td{padding:14px 12px;border-bottom:1px solid #edf1f5;color:#45546a}.activity tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:750;background:#e8f8ef;color:#168653}.pill.blue{background:#edf4ff;color:#2864d8}.pill.red{background:#fff0f0;color:#c94a4a}.pill.gray{background:#f0f3f7;color:#65748a}
+.bar{height:10px;background:#edf1f6;border-radius:20px;overflow:hidden;margin:8px 0 13px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#2864e8,#5b91ff);border-radius:20px}.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}.toolbar input{flex:1;min-width:150px}.toolbar select{min-width:135px}.table-wrap{overflow:auto}.empty{text-align:center;color:#91a0b2;padding:28px!important}
+.modal-back{position:fixed;inset:0;background:#13243d77;display:grid;place-items:center;z-index:20;padding:20px}.modal{background:white;width:min(560px,96vw);max-height:90vh;overflow:auto;border-radius:16px;padding:25px;box-shadow:0 24px 80px #10213c40}.modal h2{margin:0 0 16px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.notice{padding:12px 15px;background:#eef8f2;color:#167b4d;border-radius:9px;margin-bottom:16px}.error{background:#fff0f0;color:#b83e45}.progress-label{display:flex;justify-content:space-between;color:#64748b}.foot{color:#a0aabb;text-align:center;font-size:11px;padding:16px}
+@media(max-width:1100px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:25px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{position:static;width:100%;height:auto}.shell{display:block}.side-brand{padding-bottom:15px}.nav-label,.side-bottom{display:none}.sidebar nav{display:flex;overflow:auto}.nav{white-space:nowrap}.main{margin:0;width:100%;padding:18px}.two-col{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.topbar h1{font-size:21px}}
+</style></head><body>
+<div id="login">
+ <div class="login-card">
+  <div class="brand"><div class="logo">P</div><div>Campus<span style="color:var(--blue)">Park</span><div class="muted" style="font-size:12px;font-weight:600;letter-spacing:.2px">SMART CAMPUS PARKING</div></div></div>
+  <h1>Welcome back</h1><div class="muted">Sign in to manage campus parking operations.</div>
+  <form id="loginForm"><div class="field"><label>Username</label><input id="loginUser" autocomplete="username" value="Bhavya Hooda" required></div>
+  <div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+  <button class="primary" style="width:100%;margin-top:10px">Sign in to CampusPark</button></form>
+  <div id="loginError" class="muted" style="color:#c94a4a;margin-top:12px"></div>
+  <div class="muted" style="font-size:11px;margin-top:25px">Local campus installation · Data stored on this computer</div>
+ </div>
+</div>
+<div id="app" class="shell hidden">
+<aside class="sidebar"><div class="side-brand"><div class="brand"><div class="logo">P</div><div>Campus<span style="color:var(--blue)">Park</span></div></div><small>Parking Management</small></div>
+<div class="nav-label">WORKSPACE</div><nav>
+<a class="nav active" data-page="overview"><span class="ico">▦</span>Overview</a>
+<a class="nav" data-page="vehicles"><span class="ico">🚘</span>Vehicles</a>
+<a class="nav" data-page="spaces"><span class="ico">▣</span>Parking Spaces</a>
+<a class="nav" data-page="entry"><span class="ico">⇄</span>Entry & Exit</a>
+<a class="nav" data-page="analytics"><span class="ico">▥</span>Analytics</a>
+<a class="nav" data-page="users"><span class="ico">♙</span>User Management</a>
+</nav><div class="side-bottom"><div class="online"><span class="dot"></span>System Online · Local</div><button class="secondary" id="logout" style="width:100%">↪ Sign Out</button><div class="foot">CAMPUSPARK · LOCAL EDITION</div></div></aside>
+<main class="main"><header class="topbar"><div><h1 id="title">Dashboard</h1><p id="subtitle">Monitor your campus parking operations from one place.</p></div><div class="profile" id="profile">Bhavya Hooda<small>ADMIN</small></div></header><div id="content"></div></main></div>
+<div id="modalRoot"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10), stamp=()=>new Date().toLocaleString();
+let state={vehicles:[],zones:[{id:1,name:'Main Parking Area',description:'Main parking area for students and staff'}],spaces:[],sessions:[],users:[{id:1,username:'Bhavya Hooda',role:'ADMIN',status:'ACTIVE',password:'Hooda1234',created:stamp(),protected:true}],next:{vehicle:1,zone:2,space:1,session:1,user:2}};
+let current='overview', user=null, query='';
+async function load(){try{let r=await fetch('/api/state');let d=await r.json();if(d&&Array.isArray(d.vehicles)){state={...state,...d};}}catch(e){}}
+function makeParkingCSV(){
+  let rows=[['Vehicle','Owner','Zone','Space','Entry','Exit','Duration','Status']];
+  state.sessions.forEach(s=>{
+    rows.push([s.number,s.owner,s.zone,s.spaceLabel,s.entry,s.exit||'',s.exit?duration(s.entry,s.exit):'',s.exit?'COMPLETED':'ACTIVE']);
+  });
+  return rows.map(row=>row.map(value=>'\"'+String(value??'').replace(/\"/g,'\"\"')+'\"').join(',')).join('\r\n')+'\r\n';
+}
+async function save(){
+  try{
+    let dataResponse=await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});
+    if(!dataResponse.ok)throw new Error('Data save failed');
+    let csvResponse=await fetch('/api/records',{method:'POST',headers:{'Content-Type':'text/csv'},body:makeParkingCSV()});
+    if(!csvResponse.ok)throw new Error('CSV save failed');
+  }catch(error){
+    toast('Could not save data. Keep CampusPark running and try again.',true);
+  }
+}
+function toast(msg,bad=false){let n=document.createElement('div');n.className='notice'+(bad?' error':'');n.textContent=msg;n.style.position='fixed';n.style.right='25px';n.style.bottom='25px';n.style.zIndex=40;n.style.boxShadow='var(--shadow)';document.body.append(n);setTimeout(()=>n.remove(),2800)}
+function active(){return state.sessions.filter(x=>!x.exit)}
+function counts(){let occupied=active().length, enabled=state.spaces.filter(x=>x.enabled).length;return {occupied,enabled,available:Math.max(0,enabled-occupied),vehicles:state.vehicles.length}}
+function fmt(s){return s?new Date(s).toLocaleString():'—'}
+function setPage(p){current=p;document.querySelectorAll('.nav').forEach(a=>a.classList.toggle('active',a.dataset.page===p));render()}
+document.querySelectorAll('.nav').forEach(a=>a.onclick=()=>setPage(a.dataset.page));
+$('#loginForm').onsubmit=async e=>{e.preventDefault();await load();let u=$('#loginUser').value.trim(),p=$('#loginPass').value;let found=state.users.find(x=>x.username.toLowerCase()===u.toLowerCase()&&x.password===p&&x.status==='ACTIVE');if(!found){$('#loginError').textContent='Invalid credentials or account suspended.';return}user=found;$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#profile').innerHTML=esc(user.username)+'<small>'+esc(user.role)+'</small>';render()};
+$('#logout').onclick=()=>{user=null;$('#app').classList.add('hidden');$('#login').classList.remove('hidden');$('#loginPass').value=''};
+function stat(label,value,sub=''){return `<div class="stat"><div class="label">${label}</div><div class="value">${value}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`}
+function panel(title,desc,body,action=''){return `<section class="panel"><div class="panel-head"><div><h3>${title}</h3><div class="desc">${desc||''}</div></div>${action}</div>${body}</section>`}
+function table(headers,rows){return `<div class="table-wrap"><table class="activity"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td class="empty" colspan="${headers.length}">No records found yet.</td></tr>`}</tbody></table></div>`}
+function row(cells){return `<tr>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`}
+function head(t,s,btn=''){return `<div class="page-head"><div><h2>${t}</h2><p>${s}</p></div>${btn}</div>`}
+function render(){if(!user)return;let c=counts();let titles={overview:['Dashboard','Monitor your campus parking operations from one place.'],vehicles:['Vehicle Management','Manage and monitor registered campus vehicles.'],spaces:['Parking Management','Manage campus parking zones and individual parking slots.'],entry:['Entry & Exit Management','Monitor vehicle movements across campus.'],analytics:['Analytics Overview','Campus parking performance and usage insights.'],users:['User Management','Manage staff accounts and access permissions.']};$('#title').textContent=titles[current][0];$('#subtitle').textContent=titles[current][1];let out='';
+if(current==='overview'){
+let recent=[...state.sessions].sort((a,b)=>b.id-a.id).slice(0,6);
+out=head('Campus Overview','Live summary of your campus parking operations.')+`<div class="grid stats">${stat('Total Vehicles',c.vehicles,'Registered vehicles')}${stat('Available Spaces',c.available,'Currently available')}${stat('Occupied Spaces',c.occupied,'Currently occupied')}${stat('Active Sessions',c.occupied,'Vehicles inside campus')}</div>`;
+out+=`<div class="grid two-col">${panel('Recent Parking Activity','Latest vehicle movements',table(['VEHICLE','OWNER','PARKING SPACE','ENTRY TIME','STATUS'],recent.map(x=>row([`<b>${esc(x.number)}</b>`,esc(x.owner),esc(x.spaceLabel),esc(fmt(x.entry)),x.exit?'<span class="pill gray">COMPLETED</span>':'<span class="pill">ACTIVE</span>']))))}${panel('System Status','Application connectivity',`<p class="progress-label">Authentication <b style="color:var(--green)">● Online</b></p><hr style="border:0;border-top:1px solid var(--line)"><p class="progress-label">C Backend <b style="color:var(--green)">● Connected</b></p><hr style="border:0;border-top:1px solid var(--line)"><p class="progress-label">Local Data Store <b style="color:var(--green)">● Saved locally</b></p>`)}</div>`;
+}else if(current==='vehicles'){
+let vs=state.vehicles.filter(v=>(v.number+' '+v.owner+' '+v.collegeId+' '+v.department).toLowerCase().includes(query.toLowerCase()));
+out=head('Registered Vehicles','View, search and manage campus vehicle records.',`<button class="primary" onclick="vehicleModal()">＋ Add Vehicle</button>`)+`<div class="grid stats">${stat('Total Registered Vehicles',state.vehicles.length)}${stat('Two Wheelers',state.vehicles.filter(v=>v.type==='Two Wheeler').length)}${stat('Four Wheelers',state.vehicles.filter(v=>v.type==='Four Wheeler').length)}</div>`+panel('Vehicle Directory','Search by vehicle number, owner, college ID or department',`<div class="toolbar"><input placeholder="Search vehicle number, owner or college ID..." value="${esc(query)}" oninput="query=this.value;render()"><button class="secondary" onclick="query='';render()">Refresh</button></div>`+table(['VEHICLE NUMBER','OWNER','COLLEGE ID','DEPARTMENT','TYPE','CATEGORY','ACTIONS'],vs.map(v=>row([`<b>${esc(v.number)}</b>`,esc(v.owner),esc(v.collegeId||'—'),esc(v.department||'—'),esc(v.type),`<span class="pill blue">${esc(v.category)}</span>`,`<button class="secondary small" onclick="vehicleModal(${v.id})">Edit</button> <button class="danger small" onclick="del('vehicles',${v.id})">Delete</button>`]))));
+}else if(current==='spaces'){
+out=head('Parking Zones','Manage different parking areas on campus.',`<button class="primary" onclick="zoneModal()">＋ Add Zone</button>`)+`<div class="grid stats">${stat('Total Spaces',state.spaces.length)}${stat('Occupied',c.occupied)}${stat('Available',c.available)}${stat('Active Sessions',c.occupied)}</div>`+panel('Parking Zones','Organize campus parking by area',table(['ZONE ID','ZONE NAME','DESCRIPTION','ACTIONS'],state.zones.map(z=>row([`#${z.id}`,`<b>${esc(z.name)}</b>`,esc(z.description),`<button class="secondary small" onclick="zoneModal(${z.id})">Edit</button> <button class="danger small" onclick="del('zones',${z.id})">Delete</button>`]))))+panel('Parking Spaces','Monitor and manage individual parking slots',`<div class="toolbar"><input id="spaceSearch" placeholder="Search space number or zone..." oninput="filterSpaces()"><select id="zoneFilter" onchange="filterSpaces()"><option value="">All Zones</option>${state.zones.map(z=>`<option>${esc(z.name)}</option>`).join('')}</select><select id="statusFilter" onchange="filterSpaces()"><option value="">All Status</option><option>Enabled</option><option>Disabled</option><option>Occupied</option><option>Available</option></select><button class="primary" onclick="spaceModal()">＋ Add Space</button></div><div id="spaceTable">${spaceTable(state.spaces)}</div>`);
+}else if(current==='entry'){
+let act=active();
+out=head('Entry & Exit Management','Record vehicle arrivals and departures.')+`<div class="grid stats">${stat('Currently Parked',act.length)}${stat('Recent History',state.sessions.length)}</div><div class="grid two-col">`+panel('Record Vehicle Entry','Assign an available parking space automatically.',`<div class="field"><label>Vehicle Number</label><input id="entryNo" placeholder="e.g. HR12AB1234"></div><button class="primary" style="width:100%" onclick="recordEntry()">Record Entry</button>`)+panel('Record Vehicle Exit','Complete an active parking session.',`<div class="field"><label>Vehicle Number</label><input id="exitNo" placeholder="e.g. HR12AB1234"></div><button class="primary" style="width:100%" onclick="recordExit()">Record Exit</button>`)+`</div>`+panel('Currently Parked Vehicles','Live list of active parking sessions',table(['VEHICLE','OWNER','ZONE','SPACE','ENTRY TIME','STATUS'],act.map(x=>row([`<b>${esc(x.number)}</b>`,esc(x.owner),esc(x.zone),esc(x.spaceLabel),esc(fmt(x.entry)),'<span class="pill">ACTIVE</span>']))))+panel('Parking History','Recent completed and active sessions',table(['VEHICLE','OWNER','ZONE','SPACE','ENTRY','EXIT','DURATION','STATUS'],[...state.sessions].sort((a,b)=>b.id-a.id).map(x=>row([esc(x.number),esc(x.owner),esc(x.zone),esc(x.spaceLabel),esc(fmt(x.entry)),esc(fmt(x.exit)),x.exit?duration(x.entry,x.exit):'In progress',x.exit?'<span class="pill gray">COMPLETED</span>':'<span class="pill">ACTIVE</span>']))));
+}else if(current==='analytics'){
+let total=state.spaces.filter(s=>s.enabled).length, occ=active().length, pct=total?Math.min(100,Math.round(occ/total*100)):0, tw=active().filter(a=>a.type==='Two Wheeler').length, fw=active().filter(a=>a.type==='Four Wheeler').length;
+let ent=state.sessions.filter(s=>s.entry?.slice(0,10)===today()).length, ex=state.sessions.filter(s=>s.exit?.slice(0,10)===today()).length;
+out=head('Analytics Overview','Campus parking performance and usage insights.',`<button class="secondary" onclick="render()">↻ Refresh Data</button>`)+`<div class="grid stats">${stat('Total Registered Vehicles',state.vehicles.length)}${stat('Total Parking Spaces',state.spaces.length)}${stat('Occupied Spaces',occ)}${stat('Available Spaces',Math.max(0,total-occ))}${stat("Today's Entries",ent)}${stat("Today's Exits",ex)}</div>`+`<div class="grid two-col">${panel('Parking Occupancy','Current utilization of active parking spaces',`<div class="bar" style="height:13px"><span style="width:${pct}%"></span></div><div class="progress-label"><b style="font-size:27px;color:var(--blue)">${pct}%</b><span>${occ} occupied / ${Math.max(0,total-occ)} available</span></div>`)}${panel('Vehicle Space Distribution','Active parking sessions by vehicle type',`<div class="progress-label">Two Wheelers <b>${tw}</b></div><div class="bar"><span style="width:${occ?tw/occ*100:0}%"></span></div><div class="progress-label">Four Wheelers <b>${fw}</b></div><div class="bar"><span style="width:${occ?fw/occ*100:0}%"></span></div>`)}</div>`+panel('Daily Parking Activity','Vehicle entries and exits recorded today.',`<div class="grid stats" style="grid-template-columns:repeat(3,1fr)">${stat("Today's Entries",ent)}${stat("Today's Exits",ex)}${stat('Active Sessions',occ)}</div><button class="primary" onclick="exportCSV()">Export Parking Report (CSV)</button>`);
+}else if(current==='users'){
+out=head('Registered Users','Manage staff accounts and access permissions.',`<button class="primary" onclick="userModal()">＋ Create User</button>`)+`<div class="grid stats">${stat('Total Users',state.users.length)}${stat('Active Users',state.users.filter(u=>u.status==='ACTIVE').length)}${stat('Suspended Users',state.users.filter(u=>u.status==='SUSPENDED').length)}</div>`+panel('Registered Users','View and manage registered CampusPark accounts',table(['ID','USERNAME','ROLE','STATUS','CREATED AT','ACTIONS'],state.users.map(u=>row([u.id,esc(u.username),`<span class="pill blue">${esc(u.role)}</span>`,u.status==='ACTIVE'?'<span class="pill">ACTIVE</span>':'<span class="pill red">SUSPENDED</span>',esc(u.created),u.protected?'Protected':`<button class="secondary small" onclick="roleUser(${u.id})">Role</button> <button class="secondary small" onclick="toggleUser(${u.id})">${u.status==='ACTIVE'?'Suspend':'Activate'}</button> <button class="secondary small" onclick="resetPassword(${u.id})">Reset Password</button> <button class="danger small" onclick="del('users',${u.id})">Delete</button>`]))));
+}
+$('#content').innerHTML=out;
+}
+function duration(a,b){let m=Math.max(0,Math.floor((new Date(b)-new Date(a))/60000));return `${Math.floor(m/60)}h ${m%60}m`}
+function spaceTable(arr){return table(['SPACE ID','ZONE','SPACE NUMBER','VEHICLE TYPE','STATUS','AVAILABILITY','ACTIONS'],arr.map(s=>{let used=active().some(a=>a.spaceId===s.id);return row([`#${s.id}`,esc(state.zones.find(z=>z.id===s.zoneId)?.name||'—'),`<b>${esc(s.number)}</b>`,esc(s.type),used?'<span class="pill red">OCCUPIED</span>':'<span class="pill">AVAILABLE</span>',s.enabled?'<span class="pill blue">Enabled</span>':'<span class="pill gray">Disabled</span>',`<button class="secondary small" onclick="spaceModal(${s.id})">Edit</button> <button class="secondary small" onclick="toggleSpace(${s.id})">${s.enabled?'Disable':'Enable'}</button> <button class="danger small" onclick="del('spaces',${s.id})">Delete</button>`])}))}
+function filterSpaces(){let q=$('#spaceSearch')?.value.toLowerCase()||'',z=$('#zoneFilter')?.value||'',st=$('#statusFilter')?.value||'';let arr=state.spaces.filter(s=>{let used=active().some(a=>a.spaceId===s.id);return(s.number+' '+(state.zones.find(x=>x.id===s.zoneId)?.name||'')).toLowerCase().includes(q)&&(!z||state.zones.find(x=>x.id===s.zoneId)?.name===z)&&(!st||(st==='Enabled'?s.enabled:st==='Disabled'?!s.enabled:st==='Occupied'?used:!used&&s.enabled))});$('#spaceTable').innerHTML=spaceTable(arr)}
+function modal(title,fields,saveFn){$('#modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal"><h2>${title}</h2><form id="modalForm"><div class="form-grid">${fields}</div><div class="modal-actions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary">Save</button></div></form></div></div>`;$('#modalForm').onsubmit=e=>{e.preventDefault();saveFn(new FormData(e.target));closeModal();save().then(render)}}
+function inp(label,name,val='',type='text',opts='',required=true){return `<div class="field"><label>${label}</label>${opts?`<select name="${name}">${opts}</select>`:`<input name="${name}" type="${type}" value="${esc(val)}" ${required?'required':''}>`}</div>`}
+function vehicleModal(id){
+let v=state.vehicles.find(x=>x.id===id)||{};
+let fields=inp('Vehicle Number','number',v.number||'')+
+inp('Owner Name','owner',v.owner||'')+
+inp('College / Employee ID','collegeId',v.collegeId||'','text','',false)+
+inp('Department','department',v.department||'','text','',false)+
+inp('Vehicle Type','type',v.type,'',`<option ${v.type==='Two Wheeler'?'selected':''}>Two Wheeler</option><option ${v.type==='Four Wheeler'?'selected':''}>Four Wheeler</option>`)+
+inp('Owner Category','category',v.category,'',`<option ${v.category==='STUDENT'?'selected':''}>STUDENT</option><option ${v.category==='STAFF'?'selected':''}>STAFF</option><option ${v.category==='VISITOR'?'selected':''}>VISITOR</option>`);
+modal(id?'Edit Vehicle':'Add Vehicle',fields,f=>{
+let d=Object.fromEntries(f);
+d.number=d.number.trim().toUpperCase();
+d.collegeId=d.collegeId.trim();
+d.department=d.department.trim();
+if(d.category==='VISITOR'&&!d.collegeId){
+let number=state.next.vehicle;
+let visitorId;
+do{visitorId='VIS-'+String(number).padStart(3,'0');number++}
+while(state.vehicles.some(x=>x.collegeId===visitorId&&x.id!==id));
+d.collegeId=visitorId;
+}
+if(d.category!=='VISITOR'&&(!d.collegeId||!d.department)){
+toast('College ID and Department are required for students and staff.',true);
+return;
+}
+if(state.vehicles.some(x=>x.number===d.number&&x.id!==id)){
+toast('Vehicle number already exists.',true);
+return;
+}
+if(id)Object.assign(v,d);
+else state.vehicles.push({id:state.next.vehicle++,...d});
+});
+let category=$('#modalForm [name="category"]');
+let idField=$('#modalForm [name="collegeId"]');
+let departmentField=$('#modalForm [name="department"]');
+function updateVisitorFields(){
+let visitor=category.value==='VISITOR';
+idField.required=!visitor;
+departmentField.required=!visitor;
+idField.readOnly=visitor;
+if(visitor&&!idField.value){
+let number=state.next.vehicle, visitorId;
+do{visitorId='VIS-'+String(number).padStart(3,'0');number++}
+while(state.vehicles.some(x=>x.collegeId===visitorId&&x.id!==id));
+idField.value=visitorId;
+}
+}
+category.addEventListener('change',updateVisitorFields);
+updateVisitorFields();
+}
+function zoneModal(id){let z=state.zones.find(x=>x.id===id)||{};modal(id?'Edit Zone':'Add Parking Zone',inp('Zone Name','name',z.name||'')+inp('Description','description',z.description||''),f=>{let d=Object.fromEntries(f);if(id)Object.assign(z,d);else state.zones.push({id:state.next.zone++,...d})})}
+function spaceModal(id){let s=state.spaces.find(x=>x.id===id)||{};let zo=state.zones.map(z=>`<option value="${z.id}" ${s.zoneId===z.id?'selected':''}>${esc(z.name)}</option>`).join('');modal(id?'Edit Parking Space':'Add Parking Space',inp('Parking Zone','zoneId',s.zoneId,'',zo)+inp('Space Number','number',s.number||'')+inp('Vehicle Type','type',s.type,'',`<option ${s.type==='Two Wheeler'?'selected':''}>Two Wheeler</option><option ${s.type==='Four Wheeler'?'selected':''}>Four Wheeler</option>`),f=>{let d=Object.fromEntries(f);d.zoneId=Number(d.zoneId);d.enabled=s.enabled??true;if(id)Object.assign(s,d);else state.spaces.push({id:state.next.space++,...d})})}
+function userModal(){modal('Create User',inp('Username','username')+inp('Temporary Password','password','','password')+inp('Role','role','','',`<option>SECURITY</option><option>FACULTY</option><option>STAFF</option><option>ADMIN</option>`),f=>{let d=Object.fromEntries(f);if(state.users.some(u=>u.username.toLowerCase()===d.username.toLowerCase())){toast('Username already exists.',true);return}state.users.push({id:state.next.user++,...d,status:'ACTIVE',created:stamp(),protected:false})})}
+function roleUser(id){let u=state.users.find(x=>x.id===id),r=prompt('Enter role: ADMIN, SECURITY, FACULTY or STAFF',u.role);if(r&&['ADMIN','SECURITY','FACULTY','STAFF'].includes(r.toUpperCase())){u.role=r.toUpperCase();save().then(render)}}
+function resetPassword(id){let u=state.users.find(x=>x.id===id),p=prompt('Enter new temporary password (minimum 6 characters):');if(p&&p.length>=6){u.password=p;save().then(()=>toast('Password updated.'))}else if(p)toast('Password must contain at least 6 characters.',true)}
+function toggleUser(id){let u=state.users.find(x=>x.id===id);if(u.protected){toast('The primary administrator account is protected.',true);return}u.status=u.status==='ACTIVE'?'SUSPENDED':'ACTIVE';save().then(render)}
+function toggleSpace(id){let s=state.spaces.find(x=>x.id===id);if(active().some(a=>a.spaceId===id)){toast('Cannot disable an occupied space.',true);return}s.enabled=!s.enabled;save().then(render)}
+function del(kind,id){if(!confirm('Delete this record?'))return;if(kind==='spaces'&&active().some(a=>a.spaceId===id)){toast('Cannot delete an occupied space.',true);return}if(kind==='zones'&&state.spaces.some(s=>s.zoneId===id)){toast('Remove its parking spaces first.',true);return}if(kind==='users'&&state.users.find(x=>x.id===id)?.protected){toast('Primary administrator is protected.',true);return}state[kind]=state[kind].filter(x=>x.id!==id);save().then(render)}
+async function recordEntry(){let no=$('#entryNo').value.trim().toUpperCase();if(!no)return toast('Enter a vehicle number.',true);let v=state.vehicles.find(x=>x.number===no);if(!v)return toast('Register this vehicle before recording entry.',true);if(active().some(x=>x.number===no))return toast('This vehicle is already parked.',true);let s=state.spaces.find(x=>x.enabled&&x.type===v.type&&!active().some(a=>a.spaceId===x.id));if(!s)return toast('No available compatible parking space.',true);let z=state.zones.find(x=>x.id===s.zoneId);state.sessions.push({id:state.next.session++,number:no,owner:v.owner,type:v.type,zone:z?.name||'',spaceId:s.id,spaceLabel:s.number,entry:new Date().toISOString(),exit:null});await save();toast(`Entry recorded. Assigned space ${s.number}.`);render()}
+async function recordExit(){let no=$('#exitNo').value.trim().toUpperCase();let s=active().find(x=>x.number===no);if(!s)return toast('No active parking session for this vehicle.',true);s.exit=new Date().toISOString();await save();toast(`Exit recorded. Duration: ${duration(s.entry,s.exit)}.`);render()}
+function exportCSV(){let csv=makeParkingCSV();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='CampusPark_Report.csv';a.click();URL.revokeObjectURL(a.href)}
+function closeModal(){$('#modalRoot').innerHTML=''}
+load();
+</script></body></html>
