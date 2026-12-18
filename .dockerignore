@@ -1,0 +1,6 @@
+.git
+*.zip
+*.exe
+build_and_run.bat
+README.txt
+BEGINNER_GUIDE.txt
